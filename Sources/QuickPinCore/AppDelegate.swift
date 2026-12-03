@@ -34,7 +34,6 @@ public final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate 
         } catch {
             hotKeyErrorMessage = error.localizedDescription
         }
-        updateStatusButtonTooltip()
     }
 
     private func setupStatusItem() {
@@ -47,11 +46,6 @@ public final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate 
         statusMenu.delegate = self
         item.menu = statusMenu
         statusItem = item
-        updateStatusButtonTooltip()
-    }
-
-    private func updateStatusButtonTooltip() {
-        statusItem?.button?.toolTip = "QuickPin — 按 \(currentShortcut.displayString) 贴出最近图片"
     }
 
     public func menuNeedsUpdate(_ menu: NSMenu) {
@@ -143,7 +137,6 @@ public final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate 
             currentShortcut = shortcut
             shortcut.save()
             hotKeyErrorMessage = nil
-            updateStatusButtonTooltip()
             // 录制弹窗仍打开时继续暂停全局触发，等弹窗关闭再正式激活
             if shortcutRecorderController?.window?.isVisible == true {
                 hotKeyManager?.suspend()
