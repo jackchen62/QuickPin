@@ -81,11 +81,14 @@ Sources/
     ClipboardMonitor.swift        # 剪贴板图片提取与最近图片缓存
     HotKeyManager.swift           # Carbon 全局热键注册与热更新
     HotKeyShortcut.swift          # 快捷键模型、显示格式化与持久化
+    MenuBarIcon.swift             # 菜单栏矢量贴图图标绘制（与 SVG 源文件对应）
     PinGeometry.swift             # 初始尺寸、屏幕夹紧与级联错开计算
     PinManager.swift              # 多贴图窗口生命周期管理
     PinWindow.swift               # 原生无标题栏可缩放悬浮贴图窗口
     ShortcutRecorderWindow.swift  # 快捷键录制弹窗
     ToastHUD.swift                # 无图片时的轻提示胶囊
+assets/
+  menubar-icon.svg                # 菜单栏贴图图标 SVG 源文件
 Tests/
   QuickPinSelfTest/
     main.swift                    # 无 Xcode 依赖的核心逻辑自测套件

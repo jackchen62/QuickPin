@@ -178,8 +178,43 @@ run("快捷键格式化与 UserDefaults 持久化") {
     expect(HotKeyShortcut.load(from: defaults) == custom, "保存后应能正确读取自定义快捷键")
 }
 
+run("菜单栏矢量贴图图标正常生成且为模板图") {
+    let icon = MenuBarIcon.makeImage()
+    expect(icon.isTemplate, "菜单栏图标应为 template 以自动适配深浅色模式")
+    expect(icon.size == MenuBarIcon.defaultSize, "默认尺寸应为 18x18pt")
+    expect(icon.accessibilityDescription == "QuickPin", "无障碍描述应为 QuickPin")
+
+    // 验证实际光栅化后包含有效不透明像素（防止路径坐标或绘制异常导致空白）
+    let rep = NSBitmapImageRep(
+        bitmapDataPlanes: nil,
+        pixelsWide: 36,
+        pixelsHigh: 36,
+        bitsPerSample: 8,
+        samplesPerPixel: 4,
+        hasAlpha: true,
+        isPlanar: false,
+        colorSpaceName: .deviceRGB,
+        bytesPerRow: 0,
+        bitsPerPixel: 0
+    )!
+    NSGraphicsContext.saveGraphicsState()
+    NSGraphicsContext.current = NSGraphicsContext(bitmapImageRep: rep)
+    icon.draw(in: NSRect(x: 0, y: 0, width: 36, height: 36))
+    NSGraphicsContext.restoreGraphicsState()
+
+    var nonEmptyPixels = 0
+    for y in 0..<36 {
+        for x in 0..<36 {
+            if let color = rep.colorAt(x: x, y: y), color.alphaComponent > 0.1 {
+                nonEmptyPixels += 1
+            }
+        }
+    }
+    expect(nonEmptyPixels > 120 && nonEmptyPixels < 1100, "渲染像素覆盖面积应合理（当前 \(nonEmptyPixels)）")
+}
+
 if failures.isEmpty {
-    print("\nAll 7 self-tests passed.")
+    print("\nAll 8 self-tests passed.")
     exit(0)
 } else {
     print("\nFailures:")

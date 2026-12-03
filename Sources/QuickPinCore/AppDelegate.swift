@@ -40,12 +40,8 @@ public final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate 
     private func setupStatusItem() {
         let item = NSStatusBar.system.statusItem(withLength: NSStatusItem.squareLength)
         if let button = item.button {
-            if let icon = NSImage(systemSymbolName: "pin.fill", accessibilityDescription: "QuickPin") {
-                icon.isTemplate = true
-                button.image = icon
-            } else {
-                button.title = "Pin"
-            }
+            button.image = MenuBarIcon.makeImage()
+            button.imageScaling = .scaleProportionallyDown
         }
 
         statusMenu.delegate = self
